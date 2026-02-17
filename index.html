@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="css/jquery.dialogsheet.css" />
+    <link rel="stylesheet" href="css/bookwidgets.css" />
+    <link rel="stylesheet" href="css/bwicons.css" />
+    <link rel="stylesheet" href="css/flashcards.css" />
+    <link rel="stylesheet" href="css/smoothness/jquery-ui-1.8.23.css" />
+    <link rel="stylesheet" href="js/Flashcards.css" />
+
+    <script type="text/javascript" src="js/jquery-1.8.min.js"></script>
+    <script type="text/javascript" src="js/jquery.dialogsheet.js"></script>
+    <script type="text/javascript" src="js/jquery-ui-1.8.23.min.js"></script>
+    <script type="text/javascript" src="js/jquery.ui.touch-punch.min.js"></script>
+    <script type="text/javascript" src="js/jquery.flippy.js"></script> 
+    <script type="text/javascript" src="js/hammer.min.js"></script>
+    <script type="text/javascript" src="js/jquery.hammer.min.js"></script> 
+
+    <script type="text/javascript" src="js/vendor.js"></script>
+    <script type="text/javascript" src="js/Flashcards.js"></script>
+</head>
+<body class="bw-use-border-when-wide tablet-layout">
+  <div id="title-toolbar">
+    <span class="hide-in-smartboard-layout">
+      <span class="study-switch" data-study-switch role="radiogroup">
+        <span class="switch-to-studymode">s</span>
+        <span class="switch-to-checkmode">p</span>
+      </span>
+      <span class="hidden side-switch" data-side-switch role="radiogroup">
+        <span class="switch-to-frontmode">f</span>
+        <span class="switch-to-backmode">b</span>
+      </span>
+    </span>
+
+    <span class="hide-in-smartboard-layout">
+      <div class="bw-toolbutton">
+          <div data-reload-button class="bw-icon bw-icon-refresh"></div>
+        </div>
+      <div class="bw-toolbutton">
+          <div data-settings-button class="bw-icon bw-icon-settings"></div>
+      </div>
+    </span>
+  </div>
+  <div id="bottom-container" class="flipbox-container bw-row-container">
+  <div id="rotate-screen-image" class="bw-row-resizing bw-centering-container"></div>
+
+    <div id="optionbar" class="bw-row-fixed bw-column-container hide-in-smartboard-layout no-side-switch">
+      <div class="left-container bw-column-fixed"></div>
+      <div class="bw-centering-container bw-column-resizing switchwrapper">
+        <div class="bw-centered">
+          <span class="study-switch" data-study-switch role="radiogroup">
+            <span class="switch-to-studymode">study</span>
+            <span class="switch-to-checkmode">practice</span>
+          </span>
+          <span class="hidden spacer-left side-switch" data-side-switch role="radiogroup">
+            <span class="switch-to-frontmode">front first</span>
+            <span class="switch-to-backmode">back first</span>
+          </span>
+        </div>
+      </div>
+      <div class="right-container bw-column-fixed"></div>
+    </div>
+
+    <div id="cardwrapper" class="bw-row-resizing bw-centering-container">
+      <div class="card bw-centered">
+        <div class="front">
+          <div class="frontcolor bw-row-container">
+            <div id="front-card-header-row" class="card-header-row bw-row-fixed bw-column-container">
+              <div class="card-title bw-column-fixed" ><span class="bw-sr-only"></span><span id="front-card-title" aria-hidden="true"></span></div>
+              <div class="bw-column-resizing"></div>
+              <div  class="card-reference-number bw-column-fixed"><span class="bw-sr-only"></span><span id="front-card-reference-number" aria-hidden="true"></span></div>
+              <div id="front-card-audio-button" class="card-button abs-hor-center hidden bw-icon bw-icon-music-play-3 bw-column-fixed" ></div>
+            </div>
+            <div class="card-content-row bw-row-resizing bw-column-container" tabindex="-1">
+              <div class="image-wrapper bw-row-container" id="front-card-image">
+              </div>
+              <div class="text-wrapper rs_read_this" id="rs_read_this" >
+                <div class="text-scroll">
+                  <div class="card-front-text" id="front-card-text"></div>
+                  <div class="card-front-hint-button-wrapper">
+                    <div class="card-front-hint-button rs_skip" id="front-card-hint-button">Show hint</div>
+                  </div>
+                  <div class="card-front-hint" id="front-card-hint" tabindex="-1"></div>
+                </div>
+              </div>
+            </div>
+            <div id="front-card-footer-row" class="card-footer-row bw-row-fixed">
+              <div class="hide-in-tablet-layout navbar-controls-check">
+                <div data-wrong-btn class="roundbutton">
+                  &#10006
+                  <span>;&nbsp;Wrong</span>
+                </div>
+                <div data-correct-btn class="roundbutton">
+                  &#10004
+                  <span>;&nbsp;Right</span>
+                </div>
+              </div>
+              <div class="progress-indicator-text hidden"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="back hidden">
+          <div class="backcolor bw-row-container">
+            <div id="back-card-header-row" class="card-header-row bw-row-fixed bw-column-container">
+              <div class="card-title bw-column-fixed"><span class="bw-sr-only"></span><span id="back-card-title" aria-hidden="true"></span></div>
+              <div class="bw-column-resizing"></div>
+              <div class="card-reference-number bw-column-fixed" ><span class="bw-sr-only"></span><span id="back-card-reference-number" aria-hidden="true"> </span></div>
+              <div id="back-card-audio-button" class="card-button abs-hor-center hidden bw-icon bw-icon-music-play-3 bw-column-fixed" ></div>
+            </div>
+            <div class="card-content-row bw-row-resizing bw-column-container" tabindex="-1">
+              <div class="image-wrapper bw-row-container" id="back-card-image">
+              </div>
+              <div class="text-wrapper rs_read_this" id="rs_read_this_reverse">
+                <div class="text-scroll">
+                  <div class="card-back-text" id="back-card-text"></div>
+                  <div class="card-back-hint-button-wrapper">
+                    <div class="card-back-hint-button rs_skip" id="back-card-hint-button">Show hint</div>
+                  </div>
+                  <div class="card-back-hint" id="back-card-hint" tabindex="-1"></div>
+                </div>
+              </div>
+            </div>
+            <div id="back-card-footer-row" class="card-footer-row bw-row-fixed">
+              <div class="hide-in-tablet-layout navbar-controls-check">
+                <div data-wrong-btn class="roundbutton">
+                  &#10006
+                 <span>;&nbsp;Wrong</span>
+                </div>
+                <div data-correct-btn class="roundbutton">
+                  &#10004
+                  <span>;&nbsp;Right</span>
+                </div>
+              </div>
+              <div class="progress-indicator-text hidden"></div>
+            </div>
+          </div>
+        </div>
+        <button class="bw-sr-only flip-button" data-flip-button>Flip card</button>
+      </div>
+    </div>
+
+    <div id="navbar" class="bw-row-fixed bw-column-container">
+      <div class="left-container bw-column-fixed">
+        <button class="navbutton bw-button bw-icon-large bw-icon-angle-left" id="prev-btn"></button>
+      </div>
+      <div class="center-container bw-column-resizing bw-centering-container">
+        <div class="bw-centered">
+          <div class="hide-in-tablet-layout bw-toolbar" id="smartboard-buttons">
+            <div class="spacer-right smartboard-switch" data-study-switch role="radiogroup">
+              <span class="switch-to-studymode">study</span>
+              <span class="switch-to-checkmode">practice</span>
+            </div><div class="bw-toolbutton">
+                <div data-reload-button class="bw-icon bw-icon-refresh"></div>
+            </div>
+            <div class="bw-toolbutton">
+                <div data-settings-button class="bw-icon bw-icon-settings"></div>
+            </div>
+            <div class="bw-toolbutton">
+              <div data-read-button class="bw-icon bw-icon-music-play-3 squished"></div>
+            </div>
+            <div class="hidden spacer-left smartboard-switch" data-side-switch role="radiogroup">
+              <span class="switch-to-frontmode">front first</span>
+              <span class="switch-to-backmode">back first</span>
+            </div>
+          </div>
+
+          <div class="hide-in-smartboard-layout navbar-controls-check">
+            <div data-wrong-btn class="roundbutton">
+              &#10006
+             <span>;&nbsp;Wrong</span>
+            </div>
+            <div data-correct-btn class="roundbutton">
+              &#10004
+              <span>;&nbsp;Right</span>
+            </div>
+          </div>
+        </div>
+      </div>
+	
+      <div class="right-container bw-column-fixed">
+        <button class="navbutton bw-button move-forward bw-icon-large bw-icon-angle-right" id="next-btn"></button>
+      </div>
+    </div>
+    <div id="progressbar" class="bw-row-fixed">
+    </div>
+
+    <!-- This is invisible, but required for ReadSpeaker -->
+    <div id="rsxp1" class="rs_preserve rs_skip bw-readspeaker-ui rsbtn_colorskin hidden"></div>
+  </div>
+</body>
+</html>

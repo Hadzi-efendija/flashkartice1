@@ -1,0 +1,849 @@
+#optionbar {
+  height: 80px;
+}
+
+#optionbar.no-side-switch.no-study-switch {
+  display: none;
+}
+
+#buttontext {
+  float: right;
+}
+.switchwrapper {
+  height: 100%;
+}
+
+#cardwrapper {
+  padding: 4px;
+  overflow: hidden;
+}
+.card,
+.card .front,
+.card .back {
+  width: 750px;
+  height: 520px;
+}
+.card {
+  margin-left: auto;
+  margin-right: auto;
+
+  position: relative; /*So that we can position flip-btn relative to the top-left of this div*/
+
+  overflow: hidden;
+}
+
+.card-header-row {
+  padding: 15px;
+  position: relative;
+  min-height: 30px;
+}
+
+.card-header-row.hidden {
+  display: none;
+}
+
+.card-content-row {
+  margin-top: 20px;
+  margin-left: 10px;
+  margin-right: 10px;
+  border: 1px solid rgba(0, 0, 0, 0); /*Don't understand why I need this, but I do...*/
+  position: relative;
+  overflow: hidden;
+}
+
+.card-footer-row {
+  padding-right: 16px;
+  padding-bottom: 10px;
+  padding-left: 16px;
+  position: relative;
+}
+
+.progress-indicator-text {
+  text-align: right;
+}
+
+.card-front-text {
+  text-align: center;
+  line-height: 1.1em;
+}
+
+.card-back-text {
+  text-align: center;
+  line-height: 1.1em;
+}
+
+.text-wrapper {
+  -webkit-box-ordinal-group: 1;
+  -moz-box-ordinal-group: 1;
+  -webkit-order: 0;
+  -ms-flex-order: 0;
+  order: 0;
+  -webkit-box-flex: 1;
+  -moz-box-flex: 1;
+  -webkit-flex: 1 1 200px;
+  -ms-flex: 1 1 200px;
+  flex: 1 1 200px;
+  -webkit-align-self: center;
+  -ms-flex-item-align: center;
+  align-self: center;
+}
+
+.image-only .text-wrapper {
+  display: none;
+}
+
+.text-wrapper {
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-bottom: 10px;
+  max-height: 100%;
+}
+.text-scroll {
+  height: 100%;
+}
+
+.card-button {
+  cursor: pointer;
+}
+.image-wrapper {
+  -webkit-box-ordinal-group: 1;
+  -moz-box-ordinal-group: 1;
+  -webkit-order: 0;
+  -ms-flex-order: 0;
+  order: 0;
+  -webkit-box-flex: 1;
+  -moz-box-flex: 1;
+  -webkit-flex: 1 1 200px;
+  -ms-flex: 1 1 200px;
+  flex: 1 1 200px;
+  -webkit-align-self: stretch;
+  -ms-flex-item-align: stretch;
+  align-self: stretch;
+}
+
+.image-wrapper {
+  text-align: center;
+}
+.text-only .image-wrapper {
+  display: none;
+}
+
+.image-only .text-to-speech-btn {
+  display: none;
+}
+
+.text-to-speech-btn {
+  float: left;
+  font-size: 40px;
+  position: relative;
+  top: -10px;
+  left: -10px;
+}
+
+.image-right .image-wrapper {
+  -webkit-box-ordinal-group: 2;
+  -moz-box-ordinal-group: 2;
+  -webkit-order: 1;
+  -ms-flex-order: 1;
+  order: 1;
+}
+
+.image-wrapper [role="img"] {
+  height: 100%;
+  width: 100%;
+}
+
+.card-front-hint,
+.card-back-hint {
+  margin-top: 30px;
+  text-align: center;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.card-front-hint-button-wrapper,
+.card-back-hint-button-wrapper {
+  margin-top: 30px;
+  text-align: center;
+}
+
+.card-front-hint-button,
+.card-back-hint-button {
+  padding: 12px;
+  display: inline-block;
+  cursor: pointer;
+  line-height: 24px;
+}
+
+#flip-btn {
+  background-image: url(images/flip.png);
+  background-repeat: no-repeat;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.card .front {
+  box-sizing: border-box;
+  position: relative;
+  background-repeat: no-repeat;
+  z-index: 900;
+  overflow: hidden;
+}
+
+.card .frontcolor,
+.card .backcolor {
+  width: 100%;
+  height: 100%;
+}
+
+.card .front.animated {
+  -webkit-transition: all 0.4s ease-in-out;
+  -moz-transition: all 0.4s ease-in-out;
+  transition: all 0.4s ease-in-out;
+  -webkit-backface-visibility: hidden;
+}
+
+.card.flip .front {
+  z-index: 900;
+}
+
+.card.flip .front.animated {
+  -webkit-transition: all 0.4s ease-in-out;
+  -moz-transition: all 0.4s ease-in-out;
+  transition: all 0.4s ease-in-out;
+}
+
+.card .back {
+  box-sizing: border-box;
+  background-repeat: no-repeat;
+  position: relative;
+  top: -100%;
+  z-index: 800;
+  overflow: hidden;
+}
+
+.card .back.animated {
+  -webkit-transition: all 0.4s ease-in-out;
+  -moz-transition: all 0.4s ease-in-out;
+  transition: all 0.4s ease-in-out;
+  top: 0px;
+  -webkit-backface-visibility: hidden;
+}
+
+.card.flip .back {
+  z-index: 1000;
+}
+
+.card.flip .back.animated {
+  -webkit-transition: all 0.4s ease-in-out;
+  -moz-transition: all 0.4s ease-in-out;
+  transition: all 0.4s ease-in-out;
+}
+
+.fly-out-to-the-left {
+  -webkit-transform: translateX(-1024px);
+  -moz-transform: translateX(-1024px);
+  transform: translateX(-1024px);
+
+  -webkit-transition: all 0.2s ease-in-out;
+  -moz-transition: all 0.2s ease-in-out;
+  transition: all 0.2s ease-in-out;
+}
+
+.fly-in-from-the-right {
+  -webkit-transform: translateX(-1024px);
+  -moz-transform: translateX(-1024px);
+  transform: translateX(-1024px);
+
+  -webkit-transition: all 0.2s ease-in-out;
+  -moz-transition: all 0.2s ease-in-out;
+  transition: all 0.2s ease-in-out;
+}
+
+.fly-out-to-the-right {
+  -webkit-transform: translateX(1024px);
+  -moz-transform: translateX(1024px);
+  transform: translateX(1024px);
+
+  -webkit-transition: all 0.2s ease-in-out;
+  -moz-transition: all 0.2s ease-in-out;
+  transition: all 0.2s ease-in-out;
+}
+
+.fly-in-from-the-left {
+  -webkit-transform: translateX(1024px);
+  -moz-transform: translateX(1024px);
+  transform: translateX(1024px);
+
+  -webkit-transition: all 0.2s ease-in-out;
+  -moz-transition: all 0.2s ease-in-out;
+  transition: all 0.2s ease-in-out;
+}
+
+.left-container,
+.right-container {
+  width: 80px;
+  height: 100%;
+  text-align: center;
+}
+.left-container .navbutton,
+.right-container .navbutton {
+  width: 64px;
+  text-align: center;
+  position: relative;
+}
+.left-container .navbutton::before,
+.right-container .navbutton::before {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.checkmode .left-container,
+.checkmode .right-container {
+  display: none;
+}
+
+#pager {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.hint {
+  font-style: italic;
+  font-size: 11pt;
+}
+
+.disabled {
+  display: none;
+}
+
+#navbar {
+  height: 60px;
+}
+.checkmode .navbar-controls-study {
+  display: none;
+}
+
+.studymode .navbar-controls-check {
+  display: none;
+}
+
+body.smartboard-layout .navbar-controls-check {
+  position: absolute;
+  bottom: 10px;
+  width: 700px;
+  text-align: center;
+}
+
+.section,
+.selectalldiv label {
+  font-weight: bold;
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+.switch-to-checkmode,
+.switch-to-studymode,
+.switch-to-frontmode,
+.switch-to-backmode {
+  display: inline-block;
+  margin: -2px;
+  margin-bottom: 0;
+  line-height: 20px;
+  text-align: center;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+.spacer-left {
+  margin-left: 40px;
+}
+
+.spacer-right {
+  margin-right: 40px;
+}
+
+#settingsdialog label {
+  line-height: 35px;
+}
+
+.studymode .switch-to-studymode,
+.checkmode .switch-to-checkmode,
+.frontmode .switch-to-frontmode,
+.backmode .switch-to-backmode {
+  background-image: none;
+  outline: 0;
+}
+
+#top-container .study-switch,
+#top-container .side-switch {
+  display: none;
+}
+.settingsdiv {
+  border: 1px solid grey;
+  padding: 10px;
+  margin-bottom: 20px;
+}
+
+.sectionlist {
+  max-height: 200px;
+  overflow: auto;
+}
+
+#bwtimer {
+  display: inline-block;
+  position: relative;
+  top: -6px;
+  margin: 4px;
+  padding-top: 10px;
+}
+
+.roundbutton {
+  display: inline-block;
+  margin-left: 20px;
+  margin-right: 20px;
+  padding-left: 20px;
+  padding-right: 20px;
+  min-width: 100px;
+  text-align: center;
+  cursor: pointer;
+}
+
+#title-toolbar {
+  text-align: right;
+}
+
+#progressbar {
+  height: 4px;
+  overflow: hidden;
+}
+
+#progressbar .bw-progress-bar {
+  position: relative;
+  left: -100%;
+  width: 100%;
+  height: 4px;
+}
+
+#progressbar .bw-progress-bar-marker {
+  position: relative;
+  height: 4px;
+  left: -100%;
+  top: -4px;
+}
+
+body.tablet-layout .hide-in-tablet-layout,
+body.smartboard-layout .hide-in-smartboard-layout {
+  display: none !important;
+}
+
+#smartboard-buttons {
+  height: 64px;
+}
+#smartboard-buttons .bw-toolbutton {
+  height: 100%;
+  line-height: 64px;
+  margin: 0;
+  padding: 0;
+}
+#smartboard-buttons.bw-toolbar .bw-toolbutton .bw-icon {
+  height: 64px;
+  line-height: 64px;
+}
+.smartboard-switch {
+  height: 100%;
+  line-height: 64px;
+  display: inline-block;
+  vertical-align: top;
+}
+
+.squished {
+  visibility: hidden !important;
+  width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.bw-dialog.ui-dialog p {
+  text-align: center;
+}
+
+.card-title,
+.card-reference-number {
+  max-width: 45%;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.card-button {
+  font-size: 32px !important;
+}
+
+.abs-hor-center {
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+}
+#rotate-screen-image {
+  display: none;
+}
+
+@keyframes pound {
+  to {
+    transform: scale(1.1);
+  }
+}
+
+.bw-icon-music-play-3.pound {
+  animation: pound 0.25s infinite alternate;
+  animation-delay: 0.1s;
+}
+
+@media only screen and (max-width: 750px) {
+  html .card,
+  html .card .front,
+  html .card .back {
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+  }
+}
+
+@media only screen and (min-height: 500px) {
+  html .bw-menu-overlay .study-switch,
+  html .bw-menu-overlay .side-switch {
+    display: none;
+  }
+}
+
+@media only screen and (max-height: 500px) {
+  html #top-container .study-switch,
+  html #top-container .side-switch {
+    display: inline-block;
+    top: -7px;
+    position: relative;
+    height: 28px;
+  }
+
+  html .bw-menu-overlay .study-switch,
+  html .bw-menu-overlay .side-switch {
+    display: block;
+  }
+
+  html #optionbar {
+    display: none;
+  }
+
+  html .card,
+  html .card .front,
+  html .card .back {
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+  }
+
+  html #navbar {
+    background: rgba(0, 0, 0, 0.1);
+    height: 0px;
+    z-index: 4;
+    position: relative;
+  }
+  html .checkmode #navbar {
+    top: -20px;
+  }
+  html .studymode #navbar {
+    top: -48px;
+  }
+
+  html .roundbutton {
+    min-width: 0px;
+  }
+
+  html [data-correct-btn] > span {
+    display: none;
+  }
+
+  html [data-wrong-btn] > span {
+    display: none;
+  }
+
+  html #next-btn,
+  html #prev-btn {
+    width: 48px;
+    height: 48px;
+    font-size: 48px;
+    background: rgba(0, 0, 0, 0.1);
+  }
+
+  html .right-container {
+    text-align: right;
+  }
+
+  html .navbar-controls-check {
+    background: rgba(0, 0, 0, 0.1);
+  }
+
+  html .switch-to-checkmode,
+  html .switch-to-backmode {
+    margin-left: -6px;
+  }
+
+  html .switch-to-checkmode,
+  html .switch-to-studymode,
+  html .switch-to-frontmode,
+  html .switch-to-backmode {
+  }
+
+  html .study-switch,
+  html .side-switch {
+    margin: 5px;
+  }
+
+  html .bw-menu-overlay .bw-toolbutton {
+    text-align: center;
+  }
+
+  html .bw-menu-overlay .bw-toolbutton .bw-icon {
+    display: inline-block;
+  }
+
+  html .card-header-row {
+    padding: 10px;
+  }
+
+  html .card-content-row {
+    margin-top: 10px;
+  }
+}
+
+@media only screen and (max-width: 500px) {
+  @media only screen and (orientation: portrait) {
+    .roundbutton {
+      display: inline-block;
+      margin-left: 10px;
+      margin-right: 10px;
+    }
+  }
+}
+li:not([align]) {
+  text-align: left;
+}
+
+/* print layout */
+.print_container {
+  width: 90%;
+  margin: 5% auto;
+  margin-top: 15px;
+
+  border-collapse: collapse;
+}
+.print_container,
+.print_container tr,
+.print_container tr td,
+.print_container tr th {
+  border: 1px solid #cccccc;
+}
+.print_container tr {
+  page-break-inside: avoid;
+  break-inside: avoid;
+  page-break-after: auto;
+}
+.print_container tr td,
+.print_container tr th {
+  break-inside: avoid;
+  width: 50%;
+}
+
+.print-body {
+  overflow: scroll;
+}
+
+@media print {
+  .print-body {
+    overflow: visible;
+  }
+}
+
+.print_container tr td > div {
+  display: grid;
+  height: 100%;
+}
+
+.print_container img {
+  max-height: 200px;
+  max-width: 90%;
+  object-fit: contain;
+  margin: 15px;
+}
+
+.print_container .card-front-hint {
+  font-size: 20px;
+}
+.print_container .card-front-text {
+  font-size: 24px;
+}
+.print_container .card-back-hint {
+  font-size: 20px;
+}
+.print_container .card-back-text {
+  font-size: 24px;
+}
+.print_container .print_image {
+  text-align: center;
+}
+
+.print_container .print_text {
+  margin: 15px;
+}
+
+.print_container .print_text,
+.print_container .print_image {
+  justify-self: center;
+  align-self: center;
+}
+
+.print_container .print_title {
+  justify-self: stretch;
+  text-align: start;
+  padding: 5px 15px;
+  border-bottom: 1px solid #eaeaea;
+}
+
+.print_container .print_section {
+  justify-self: stretch;
+  text-align: end;
+  padding: 5px 15px;
+  border-bottom: 1px solid #eaeaea;
+}
+
+/* header with 1 cell */
+.print_container .print_header.print_image_only,
+.print_container .print_header.print_text_only {
+  grid-template-columns: 50% 50%;
+  grid-template-rows: 40px auto;
+}
+.print_container .print_header .print_title {
+  grid-column: 1;
+  grid-row: 1;
+}
+.print_container .print_header .print_section {
+  grid-column: 2;
+  grid-row: 1;
+}
+.print_container .print_header.print_image_only .print_text {
+  display: none;
+}
+.print_container .print_header.print_image_only .print_image {
+  grid-column: 1 / 3;
+  grid-row: 2;
+}
+.print_container .print_header.print_text_only .print_text {
+  grid-column: 1 / 3;
+  grid-row: 2;
+}
+.print_container .print_header.print_text_only .print_image {
+  display: none;
+}
+
+/* header with 2 cells */
+.print_container .print_header.print_image_right,
+.print_container .print_header.print_image_left {
+  grid-template-columns: 50% 50%;
+  grid-template-rows: 40px auto;
+}
+
+.print_container .print_header.print_image_right .print_text {
+  grid-column: 1;
+  grid-row: 2;
+}
+.print_container .print_header.print_image_right .print_image {
+  grid-column: 2;
+  grid-row: 2;
+}
+.print_container .print_header.print_image_left .print_text {
+  grid-column: 2;
+  grid-row: 2;
+}
+.print_container .print_header.print_image_left .print_image {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+/* no header 1 cell */
+.print_container .print_no_header.print_image_only,
+.print_container .print_no_header.print_text_only {
+  grid-template-columns: 50% 50%;
+  grid-template-rows: auto;
+}
+.print_container .print_no_header .print_title {
+  display: none;
+}
+.print_container .print_no_header .print_section {
+  display: none;
+}
+
+.print_container .print_no_header.print_image_only .print_text {
+  display: none;
+}
+.print_container .print_no_header.print_image_only .print_image {
+  grid-column: 1 / 3;
+  grid-row: 1;
+}
+.print_container .print_no_header.print_text_only .print_text {
+  grid-column: 1 / 3;
+  grid-row: 1;
+}
+.print_container .print_no_header.print_text_only .print_image {
+  display: none;
+}
+
+/* no header 2 cells */
+.print_container .print_no_header.print_image_right,
+.print_container .print_no_header.print_image_left {
+  grid-template-columns: 50% 50%;
+  grid-template-rows: auto;
+}
+
+.print_container .print_no_header.print_image_right .print_text {
+  grid-column: 1;
+  grid-row: 1;
+}
+.print_container .print_no_header.print_image_right .print_image {
+  grid-column: 2;
+  grid-row: 1;
+}
+.print_container .print_no_header.print_image_left .print_text {
+  grid-column: 2;
+  grid-row: 1;
+}
+.print_container .print_no_header.print_image_left .print_image {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.print_format_cards.print_container .print_no_header.print_image_right,
+.print_format_cards.print_container .print_no_header.print_image_left,
+.print_format_cards.print_container .print_no_header.print_image_only,
+.print_format_cards.print_container .print_no_header.print_text_only {
+  grid-template-columns: 50% 50%;
+  grid-template-rows: 320px;
+}
+
+.print_format_cards.print_container .print_header.print_image_right,
+.print_format_cards.print_container .print_header.print_image_left,
+.print_format_cards.print_container .print_header.print_image_only,
+.print_format_cards.print_container .print_header.print_text_only {
+  grid-template-columns: 50% 50%;
+  grid-template-rows: 40px 280px;
+}
+
+.print_format_cards.print_container img {
+  max-height: 240px;
+  max-width: 80%;
+  object-fit: contain;
+  margin: 15px;
+}
